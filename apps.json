@@ -1,0 +1,14 @@
+{
+  "apps": [
+    {
+      "id": "system_tools",
+      "name": "system_tools",
+      "version": "1.0",
+      "author": "Em Wizi",
+      "size": "3 KB",
+      "accent": "0x2563EB",
+      "desc": "system_tools /n system_tools for evoxos",
+      "url": "https://raw.githubusercontent.com/USER/REPO/main/apps/counter.exa"
+    }
+  ]
+}
