@@ -1,0 +1,75 @@
+[APP]
+id = system_tools
+name = System Tools
+version = 1.0.0
+author = evoxOS
+accent = #10B981
+icon = SETTINGS
+
+[DATA]
+temp = "--"
+light = "--"
+ram = "--"
+bright = "--"
+save_status = "Chưa lưu"
+
+[UI]
+label title, "CÔNG CỤ HỆ THỐNG", center, 10, 200, 24, #10B981, md
+
+card c1, center, 40, 210, 85, #1F2937
+label lbl_temp, "Nhiệt độ ESP: --", 25, 48, 180, 18, #E5E7EB, sm
+label lbl_light, "Quang trở LDR: --", 25, 68, 180, 18, #E5E7EB, sm
+label lbl_ram, "RAM trống: --", 25, 88, 180, 18, #E5E7EB, sm
+label lbl_br, "Độ sáng: --", 25, 108, 180, 18, #E5E7EB, sm
+
+button btn_refresh, "Làm mới cảm biến", center, 135, 180, 32, #10B981
+
+label lbl_note, "Ghi chú lưu Flash (NVS):", 15, 175, 210, 18, #9CA3AF, sm
+input in_note, "Nhập nội dung cần lưu...", center, 195, 210, 34
+
+button btn_save, "Lưu vào Flash", 15, 238, 100, 32, #3B82F6
+button btn_led, "Đèn RGB CYD", 125, 238, 100, 32, #8B5CF6
+
+label lbl_status, "Sẵn sàng", center, 275, 210, 18, #9CA3AF, sm
+
+[CODE]
+on init:
+    pref_get in_note, "saved_note", "Xin chao evoxOS!"
+    ui_set_text in_note, in_note
+    timer 2000, refresh_all
+    beep 1200, 80
+
+on timer refresh_all:
+    get_chip_temp temp
+    get_light light
+    get_ram ram
+    get_brightness bright
+    ui_set_text lbl_temp, "Nhiệt độ ESP: " + temp + " C"
+    ui_set_text lbl_light, "Quang trở LDR: " + light
+    ui_set_text lbl_ram, "RAM trống: " + ram
+    ui_set_text lbl_br, "Độ sáng: " + bright + "%"
+
+on click btn_refresh:
+    beep 1500, 50
+    get_chip_temp temp
+    get_light light
+    get_ram ram
+    get_brightness bright
+    ui_set_text lbl_temp, "Nhiệt độ ESP: " + temp + " C"
+    ui_set_text lbl_light, "Quang trở LDR: " + light
+    ui_set_text lbl_ram, "RAM trống: " + ram
+    ui_set_text lbl_br, "Độ sáng: " + bright + "%"
+    toast "Đã cập nhật chỉ số!"
+
+on click btn_save:
+    beep 2000, 60
+    ui_get_text in_note, in_note
+    pref_set "saved_note", in_note
+    file_append "/evox_notes.txt", in_note
+    ui_set_text lbl_status, "Đã lưu vào Flash & SD!"
+    toast "Lưu thành công!"
+
+on click btn_led:
+    beep 800, 60
+    rgb_led 0, 255, 128
+    toast "Bật đèn RGB CYD"
