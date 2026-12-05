@@ -9,6 +9,16 @@
       "accent": "0x2563EB",
       "desc": "system_tools \n system_tools for evoxos \n https://raw.githubusercontent.com/BeTrumBao/appstore_evoxos/refs/heads/main/system_tools.exa",
       "url": "https://raw.githubusercontent.com/BeTrumBao/appstore_evoxos/refs/heads/main/system_tools.exa"
+    },
+    {
+      "id": "jbenchmark",
+      "name": "JBenchmark",
+      "version": "1.0",
+      "author": "Em Wizi",
+      "size": "6 KB",
+      "accent": "0x2563EB",
+      "desc": "Classic JBenchmark suite (Text, CPU, Memory, UI) for evoxOS by emwizi.",
+      "url": "https://raw.githubusercontent.com/BeTrumBao/appstore_evoxos/refs/heads/main/jbenchmark.exa"
     }
   ]
 }
